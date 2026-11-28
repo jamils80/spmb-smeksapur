@@ -7,16 +7,42 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
   <style>
-    body { background: #f0f7ff; color: #333; padding: 10px 15px; font-family: 'Poppins', sans-serif; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
-    .header-section { background: #fff9c4; border-radius: 15px; padding: 10px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #f1c40f; animation: headerPulse 3s ease-in-out infinite alternate; }
-    @keyframes headerPulse { 0% { box-shadow: 0 4px 10px rgba(241, 196, 15, 0.2); } 100% { box-shadow: 0 4px 20px rgba(241, 196, 15, 0.5); } }
+    body {
+      background-color: #0f172a;
+      color: #333;
+      padding: 10px 15px;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.76), rgba(30, 58, 138, 0.68)),
+                  url('https://lh3.googleusercontent.com/d/1Vo2a5qqGEPQm3XzyB0-qZr9NdBvNtXGX') center/cover no-repeat;
+      z-index: -2;
+    }
+    #rainCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .header-section { background: rgba(255, 249, 196, 0.96); backdrop-filter: blur(8px); border-radius: 15px; padding: 10px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border: 1px solid #f1c40f; animation: headerPulse 3s ease-in-out infinite alternate; }
+    @keyframes headerPulse { 0% { box-shadow: 0 4px 10px rgba(241, 196, 15, 0.2); } 100% { box-shadow: 0 4px 20px rgba(241, 196, 15, 0.55); } }
     .animate-judul { background: linear-gradient(to right, #1e3c72, #2a5298, #ff4757, #1e3c72); background-size: 300% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textGradient 6s linear infinite; }
     .animate-subjudul { color: #64748b; animation: subJudulFade 2s ease-in-out infinite alternate; letter-spacing: 2px; }
     @keyframes textGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
     @keyframes subJudulFade { 0% { opacity: 0.7; transform: scale(0.99); } 100% { opacity: 1; transform: scale(1.01); } }
     .logo-display { height: 60px; width: auto; object-fit: contain; }
     .grid-container { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr); gap: 15px; flex-grow: 1; padding-bottom: 10px; }
-    .box { background: white; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transition: all 0.4s ease; border: 2px solid #e2e8f0; }
+    .box { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transition: all 0.4s ease; border: 2px solid #e2e8f0; }
     .box-header { padding: 10px; font-weight: 700; font-size: 0.9rem; text-align: center; color: white; }
     .box-content-wrapper { display: flex; flex-direction: column; justify-content: center; flex-grow: 1; padding: 10px 0; transition: background-color 0.4s ease; }
     .no-antrian { font-size: 4.8rem; font-weight: 900; text-align: center; line-height: 1.1; margin: 0; }
@@ -35,9 +61,9 @@
     .theme-i .box-header { background: #00bcd4; } .theme-i { border-color: #00bcd4; } .theme-i .box-content-wrapper { background-color: #e0f7fa; } .theme-i .no-antrian, .theme-i .nama-pendaftar { color: #006064; }
     .theme-j .box-header { background: #e91e63; } .theme-j { border-color: #e91e63; } .theme-j .box-content-wrapper { background-color: #fce4ec; } .theme-j .no-antrian, .theme-j .nama-pendaftar { color: #880e4f; }
 
-    .box.active { animation: blinker 0.5s linear infinite alternate; transform: scale(1.04); box-shadow: 0 15px 30px rgba(0,0,0,0.25); z-index: 10; }
+    .box.active { animation: blinker 0.5s linear infinite alternate; transform: scale(1.04); box-shadow: 0 15px 30px rgba(0,0,0,0.35); z-index: 10; }
     @keyframes blinker { 0% { opacity: 1; } 100% { opacity: 0.75; background-color: #fff3cd; } }
-    .footer-info { background: #1e3c72; color: white; padding: 12px 20px; border-radius: 15px; overflow: hidden; white-space: nowrap; position: relative; box-shadow: 0 -4px 10px rgba(0,0,0,0.1); margin-top: 5px; }
+    .footer-info { background: rgba(30, 60, 114, 0.95); color: white; padding: 12px 20px; border-radius: 15px; overflow: hidden; white-space: nowrap; position: relative; box-shadow: 0 -4px 10px rgba(0,0,0,0.2); margin-top: 5px; }
     .running-text { display: inline-block; padding-left: 100%; animation: marquee 30s linear infinite; font-weight: 600; font-size: 1.05rem; letter-spacing: 0.5px; }
     @keyframes marquee { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
     .btn-start { background: #2ecc71; color: white; padding: 15px 40px; font-weight: bold; border-radius: 50px; font-size: 1.5rem; border: none; box-shadow: 0 10px 20px rgba(46, 204, 113, 0.4); }
@@ -45,7 +71,7 @@
 </head>
 <body>
 
-  <div id="startScreen" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); display:flex; align-items:center; justify-content:center; z-index:9999;">
+  <div id="startScreen" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); display:flex; align-items:center; justify-content:center; z-index:9999;">
     <button class="btn-start" onclick="startMonitor()">AKTIFKAN SUARA MONITOR DISPLAY</button>
   </div>
 
@@ -66,6 +92,8 @@
     </div>
   </div>
 
+  <canvas id="rainCanvas"></canvas>
+
   <script>
     const RAW_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyhZQOFsuclwetmdyAMkmG-X3DNGId7i-Of_bWGk8DWL4Bb_zS-ngFTzveVs3h9VvH5/exec";
     const WEB_APP_URL = RAW_WEB_APP_URL.replace(/\/u\/\d+\//, '/');
@@ -73,21 +101,30 @@
     let audioBase64 = "";
     let isStarted = false;
     let lastData = {};
-    let activeCallBoxes = {}; 
+    let activeCallBoxes = {};
+    let callQueue = [];
+    let isSpeaking = false;
 
     const mapOperatorLetter = { 1:"A", 2:"B", 3:"C", 4:"D", 5:"E", 6:"F", 7:"G", 8:"H", 9:"I", 10:"J" };
     const temaKotak = { 1:"theme-a", 2:"theme-b", 3:"theme-c", 4:"theme-d", 5:"theme-e", 6:"theme-f", 7:"theme-g", 8:"theme-h", 9:"theme-i", 10:"theme-j" };
 
+    // Unlock SpeechSynthesis & AudioContext saat tombol Mulai diklik
     function startMonitor() {
       isStarted = true;
       document.getElementById('startScreen').style.display = 'none';
 
+      try {
+        const unlockUtterance = new SpeechSynthesisUtterance("");
+        window.speechSynthesis.speak(unlockUtterance);
+      } catch(e) {}
+
       fetch(`${WEB_APP_URL}?action=getAudioBase64`)
         .then(res => res.json())
         .then(base64 => {
-          audioBase64 = base64;
+          audioBase64 = base64 || "";
           return fetch(`${WEB_APP_URL}?action=getDisplayData`);
         })
+        .catch(() => fetch(`${WEB_APP_URL}?action=getDisplayData`))
         .then(res => res.json())
         .then(data => {
           lastData = data;
@@ -142,7 +179,8 @@
             }
             
             if(isNew) {
-              panggilSuara(item, i, isRecallAction);
+              callQueue.push({ item: item, index: i, isRecall: isRecallAction });
+              processCallQueue();
             }
           }
           renderUI(data);
@@ -150,44 +188,144 @@
         });
     }
 
-    function panggilSuara(item, index, isRecall) {
-      // Gunakan URL Nada Bel Khusus dari Operator atau Fallback Standar
-      let nadaUrl = item.nada || "https://lh3.googleusercontent.com/d/1qWpZQggfX9yuQca-GRM_0RHKXLyvdv12";
-      
-      let belAudio = new Audio(nadaUrl);
-      belAudio.play().then(() => {
-        belAudio.onended = () => {
-          setTimeout(() => {
-            let hurufOperator = mapOperatorLetter[index] || "A";
-            let teksPanggilan = "";
-            
-            if (isRecall) {
-              teksPanggilan += "Kami ulangi. ";
-            }
-            
-            teksPanggilan += "Nomor antrian " + item.nomor + ", " +
-                             "Nama " + item.nama + ", " +
-                             "Dari sekolah " + item.sekolah + ", " +
-                             "Silakan menuju ke Operator " + hurufOperator;
-            
-            let tts = new SpeechSynthesisUtterance(teksPanggilan);
-            tts.lang = 'id-ID';
-            tts.rate = 0.85; 
-            tts.pitch = 1.0;
-            
-            tts.onend = function(event) {
-              activeCallBoxes[index] = false;
-              let targetBox = document.getElementById("box-op-" + index);
-              if(targetBox) {
-                targetBox.classList.remove('active');
-              }
-            };
-            
-            window.speechSynthesis.speak(tts);
-          }, 400);
-        };
-      }).catch(e => console.log("Gagal memutar audio bel:", e));
+    // Antrean suara agar tidak bertabrakan jika 2 operator memanggil bersamaan
+    function processCallQueue() {
+      if (isSpeaking || callQueue.length === 0) return;
+      isSpeaking = true;
+      const nextCall = callQueue.shift();
+      panggilSuara(nextCall.item, nextCall.index, nextCall.isRecall, () => {
+        isSpeaking = false;
+        processCallQueue();
+      });
     }
+
+    // Synthesizer Ding-Dong otomatis (Cadangan anti-gagal)
+    function playSynthDingDong(callback) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [659.25, 523.25]; // E5 -> C5
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.4);
+          gain.gain.setValueAtTime(0.35, ctx.currentTime + idx * 0.4);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.4 + 0.7);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.4);
+          osc.stop(ctx.currentTime + idx * 0.4 + 0.75);
+        });
+        setTimeout(callback, 1150);
+      } catch (e) {
+        callback();
+      }
+    }
+
+    function panggilSuara(item, index, isRecall, onDone) {
+      let nadaUrl = (item.nada || "").trim();
+      let audioSource = "";
+
+      if (!nadaUrl || nadaUrl === "DEFAULT_DINGDONG" || nadaUrl.includes("drive.google.com") || nadaUrl.includes("googleusercontent.com")) {
+        audioSource = audioBase64;
+      } else {
+        audioSource = nadaUrl;
+      }
+
+      const mulaiBicaraTTS = () => {
+        let hurufOperator = mapOperatorLetter[index] || "A";
+        let teksPanggilan = (isRecall ? "Kami ulangi. " : "") +
+          "Nomor antrian " + item.nomor + ", " +
+          "Nama " + item.nama + ", " +
+          "Dari sekolah " + item.sekolah + ", " +
+          "Silakan menuju ke Operator " + hurufOperator;
+
+        let tts = new SpeechSynthesisUtterance(teksPanggilan);
+        tts.lang = 'id-ID';
+        tts.rate = 0.88;
+        tts.pitch = 1.0;
+
+        tts.onend = function() {
+          activeCallBoxes[index] = false;
+          let targetBox = document.getElementById("box-op-" + index);
+          if(targetBox) targetBox.classList.remove('active');
+          if (onDone) onDone();
+        };
+        tts.onerror = function() {
+          activeCallBoxes[index] = false;
+          if (onDone) onDone();
+        };
+
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(tts);
+      };
+
+      if (audioSource) {
+        let belAudio = new Audio(audioSource);
+        let sudahLanjut = false;
+        const lanjutSekali = () => {
+          if (sudahLanjut) return;
+          sudahLanjut = true;
+          setTimeout(mulaiBicaraTTS, 300);
+        };
+
+        belAudio.onended = lanjutSekali;
+        belAudio.onerror = () => playSynthDingDong(lanjutSekali);
+        belAudio.play().catch(() => playSynthDingDong(lanjutSekali));
+      } else {
+        playSynthDingDong(mulaiBicaraTTS);
+      }
+    }
+  </script>
+
+  <!-- SCRIPT ANIMASI AIR HUJAN HALUS -->
+  <script>
+  (function() {
+    const canvas = document.getElementById('rainCanvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, drops = [];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 95; i++) {
+      drops.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        len: Math.random() * 16 + 10,
+        vy: Math.random() * 6 + 6,
+        vx: -1.2,
+        opacity: Math.random() * 0.25 + 0.1
+      });
+    }
+
+    function animateRain() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineWidth = 1.2;
+      ctx.lineCap = 'round';
+
+      drops.forEach(d => {
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.y > h) { d.y = -20; d.x = Math.random() * (w + 100); }
+        if (d.x < 0) { d.x = w; }
+
+        ctx.beginPath();
+        ctx.moveTo(d.x, d.y);
+        ctx.lineTo(d.x + d.vx * 1.5, d.y + d.len);
+        ctx.strokeStyle = `rgba(186, 230, 253, ${d.opacity})`;
+        ctx.stroke();
+      });
+
+      requestAnimationFrame(animateRain);
+    }
+    animateRain();
+  })();
   </script>
 </body>
 </html>
