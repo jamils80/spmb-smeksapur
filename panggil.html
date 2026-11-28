@@ -56,6 +56,23 @@
     .btn-panggil:hover { background: #27ae60; transform: translateY(-2px); color: white; }
     .btn-recall { background: #e67e22; color: white; border: none; border-radius: 15px; padding: 12px; font-weight: 800; transition: 0.3s; margin-top: 12px; font-size: 1rem; box-shadow: 0 6px 15px rgba(230, 126, 34, 0.3); }
     .btn-recall:hover { background: #d35400; transform: translateY(-2px); color: white; }
+    .btn-update-dingdong {
+      background: #6c5ce7;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: 0.25s;
+      box-shadow: 0 4px 12px rgba(108, 92, 231, 0.25);
+    }
+    .btn-update-dingdong:hover { background: #5649c0; color: white; transform: translateY(-1px); }
+    .list-nada-item {
+      border-radius: 12px;
+      transition: background-color 0.2s;
+    }
+    .list-nada-item:hover { background-color: #f1f5f9; }
   </style>
 </head>
 <body>
@@ -74,31 +91,19 @@
         <p id="sekolahDisplay" class="text-muted mb-0"></p>
       </div>
 
-      <!-- DROPDOWN 20 PILIHAN NADA BEL DING DONG + TOMBOL PREVIEW -->
+      <!-- PILIHAN NADA BEL DING DONG + PREVIEW -->
       <div class="mt-3 text-start">
-        <label class="form-label fw-bold text-secondary small mb-1">🔊 PILIH NADA BEL DING DONG (Otomatis Preview):</label>
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <label class="form-label fw-bold text-secondary small mb-0">🔊 PILIH NADA BEL DING DONG:</label>
+          <!-- TOMBOL KHUSUS OPERATOR 1 (OPERATOR A) -->
+          <button type="button" id="btnBukaUpdateDingdong" class="btn btn-update-dingdong btn-sm d-none" onclick="bukaDialogUpdateDingdong()">
+            🔄 Update Dingdong
+          </button>
+        </div>
+
         <div class="input-group">
           <select id="selectNadaBel" class="form-select fw-semibold border-info" style="border-radius: 12px 0 0 12px; padding: 10px; font-size: 0.9rem;" onchange="previewNadaBel()">
-            <option value="DEFAULT_DINGDONG">1. 🔔 Ding Dong Standar (Airport)</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2874/2874-preview.mp3">2. 🎵 Chime 3-Tone Modern</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3">3. 🛎️ Lonceng Digital Notification</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2873/2873-preview.mp3">4. 🎶 Soft Harmonic Chime</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2868/2868-preview.mp3">5. 🏪 Classic Store Bell</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2870/2870-preview.mp3">6. 🔔 Gentle Bell Alert</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2871/2871-preview.mp3">7. 🛗 Elevator Chime</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2872/2872-preview.mp3">8. 🎶 Double Ting Chime</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2867/2867-preview.mp3">9. 💡 Bright Notification Bell</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2866/2866-preview.mp3">10. 🔔 Simple Ding Dong 2-Tone</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2865/2865-preview.mp3">11. 🍷 Crystal Glass Bell</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2864/2864-preview.mp3">12. 📱 Modern Interface Bell</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2863/2863-preview.mp3">13. ✈️ Airport Announcement Cue</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2875/2875-preview.mp3">14. 🏨 Hotel Reception Bell</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2876/2876-preview.mp3">15. 🎼 Soft Acoustic Chime</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2877/2877-preview.mp3">16. 🎹 Melodic 4-Tone Chime</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2878/2878-preview.mp3">17. ⚡ Fast Double Chime</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2879/2879-preview.mp3">18. 🚀 Futuristic Alert Bell</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2880/2880-preview.mp3">19. 🪵 Warm Wooden Chime</option>
-            <option value="https://assets.mixkit.co/active_storage/sfx/2881/2881-preview.mp3">20. 📢 Upbeat Announcement Tone</option>
+            <option value="DEFAULT_DINGDONG">Memuat daftar nada bel...</option>
           </select>
           <button class="btn btn-info text-white fw-bold" type="button" style="border-radius: 0 12px 12px 0;" onclick="previewNadaBel()" title="Tes Bunyi Nada">
             ▶️ Tes
@@ -111,8 +116,44 @@
     </div>
   </div>
 
+  <!-- MODAL DIALOG UPDATE DINGDONG (KHUSUS OPERATOR 1 / A) -->
+  <div class="modal fade" id="modalUpdateDingdong" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content text-dark" style="border-radius: 22px; border: none;">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title fw-bold">🔄 Update Daftar Dingdong</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body text-start p-3">
+          <div class="alert alert-info py-2 px-3 small mb-3">
+            <strong>Petunjuk:</strong> Centang nada ding-dong yang ingin <strong>dipertahankan</strong> (tidak di-update). Nada yang <strong>tidak dicentang</strong> akan dihapus dan diganti otomatis dengan koleksi nada ding-dong baru.
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+            <span class="small fw-bold text-secondary" id="infoJumlahDipilih">0 nada dipertahankan</span>
+            <div class="btn-group btn-group-sm">
+              <button type="button" class="btn btn-outline-primary" onclick="pilihSemuaNada(true)">Centang Semua</button>
+              <button type="button" class="btn btn-outline-secondary" onclick="pilihSemuaNada(false)">Hapus Semua Centang</button>
+            </div>
+          </div>
+
+          <div id="containerChecklistNada" class="border rounded-3 p-2" style="max-height: 320px; overflow-y: auto; background: #fff;">
+            <div class="text-center text-muted py-4 small">Memuat daftar nada...</div>
+          </div>
+        </div>
+        <div class="modal-footer bg-light">
+          <button type="button" class="btn btn-secondary rounded-3 fw-semibold" data-bs-dismiss="modal">Batal</button>
+          <button type="button" id="btnKonfirmasiUpdateNada" class="btn btn-success rounded-3 fw-bold px-4" onclick="prosesUpdateDingdong()">
+            OK & Update Daftar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <canvas id="leafCanvas"></canvas>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     const RAW_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyhZQOFsuclwetmdyAMkmG-X3DNGId7i-Of_bWGk8DWL4Bb_zS-ngFTzveVs3h9VvH5/exec";
     const WEB_APP_URL = RAW_WEB_APP_URL.replace(/\/u\/\d+\//, '/');
@@ -129,25 +170,147 @@
       rawLoket = konversiAngkaKeHuruf[rawLoket];
     }
 
-    const myLoket = rawLoket; 
-    document.getElementById('labelLoket').innerText = "OPERATOR " + myLoket;
+    const myLoket = rawLoket;
+    document.getElementById('labelLoket').innerText = (myLoket === "A") ? "OPERATOR A (OPERATOR 1)" : ("OPERATOR " + myLoket);
+
+    // Tampilkan tombol Update Dingdong hanya untuk Operator 1 (Operator A)
+    if (myLoket === "A") {
+      document.getElementById('btnBukaUpdateDingdong').classList.remove('d-none');
+    }
 
     let currentAntrian = { nomor: "-", nama: "", sekolah: "" };
     let previewAudioObj = null;
     let defaultBase64Cache = "";
+    let daftarNadaAktif = [];
+    let modalUpdateInstance = null;
 
-    // Ambil audio base64 standar di latar belakang agar preview nada #1 instan
+    document.addEventListener("DOMContentLoaded", function() {
+      modalUpdateInstance = new bootstrap.Modal(document.getElementById('modalUpdateDingdong'));
+      muatDaftarNadaDariServer();
+    });
+
+    // Ambil audio base64 standar di latar belakang
     fetch(`${WEB_APP_URL}?action=getAudioBase64`)
       .then(res => res.json())
       .then(b64 => { defaultBase64Cache = b64 || ""; })
       .catch(() => {});
 
-    // Synthesizer Ding-Dong cadangan jika audio eksternal tidak termuat
+    // Muat daftar nada bel dari Spreadsheet
+    function muatDaftarNadaDariServer() {
+      fetch(`${WEB_APP_URL}?action=getDaftarNada`)
+        .then(res => res.json())
+        .then(list => {
+          if (Array.isArray(list) && list.length > 0) {
+            daftarNadaAktif = list;
+            renderDropdownNada(list);
+          }
+        })
+        .catch(() => {
+          daftarNadaAktif = [
+            { label: "🔔 Ding Dong Standar (Airport)", url: "DEFAULT_DINGDONG" },
+            { label: "🎵 Chime 3-Tone Modern", url: "https://assets.mixkit.co/active_storage/sfx/2874/2874-preview.mp3" }
+          ];
+          renderDropdownNada(daftarNadaAktif);
+        });
+    }
+
+    function renderDropdownNada(list) {
+      const sel = document.getElementById('selectNadaBel');
+      const prevVal = sel.value;
+      sel.innerHTML = list.map((item, idx) =>
+        `<option value="${item.url}">${idx + 1}. ${item.label}</option>`
+      ).join('');
+      if ([...sel.options].some(o => o.value === prevVal)) {
+        sel.value = prevVal;
+      }
+    }
+
+    // --- FITUR DIALOG UPDATE DINGDONG (KHUSUS OPERATOR 1 / A) ---
+    function bukaDialogUpdateDingdong() {
+      const container = document.getElementById('containerChecklistNada');
+      if (!daftarNadaAktif || daftarNadaAktif.length === 0) {
+        container.innerHTML = '<div class="text-center text-muted py-3">Daftar nada belum termuat.</div>';
+      } else {
+        container.innerHTML = daftarNadaAktif.map((item, idx) => `
+          <div class="d-flex align-items-center justify-content-between p-2 border-bottom list-nada-item">
+            <div class="form-check mb-0 text-start flex-grow-1 pe-2">
+              <input class="form-check-input chk-pertahankan-nada" type="checkbox" value="${idx}" id="chkNada_${idx}" checked onchange="hitungNadaDicentang()">
+              <label class="form-check-label small fw-semibold" for="chkNada_${idx}" style="cursor:pointer;">
+                ${idx + 1}. ${item.label}
+              </label>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-info py-0 px-2" onclick="putarUrlAudio('${item.url}')" title="Dengarkan">
+              ▶️
+            </button>
+          </div>
+        `).join('');
+      }
+      hitungNadaDicentang();
+      modalUpdateInstance.show();
+    }
+
+    function pilihSemuaNada(status) {
+      document.querySelectorAll('.chk-pertahankan-nada').forEach(chk => {
+        chk.checked = status;
+      });
+      hitungNadaDicentang();
+    }
+
+    function hitungNadaDicentang() {
+      const total = document.querySelectorAll('.chk-pertahankan-nada').length;
+      const checked = document.querySelectorAll('.chk-pertahankan-nada:checked').length;
+      const dihapus = total - checked;
+      document.getElementById('infoJumlahDipilih').innerText =
+        `${checked} dipertahankan, ${dihapus} akan diganti baru`;
+    }
+
+    function prosesUpdateDingdong() {
+      const btn = document.getElementById('btnKonfirmasiUpdateNada');
+      const retainedList = [];
+
+      document.querySelectorAll('.chk-pertahankan-nada:checked').forEach(chk => {
+        const idx = parseInt(chk.value);
+        if (daftarNadaAktif[idx]) {
+          retainedList.push(daftarNadaAktif[idx]);
+        }
+      });
+
+      btn.disabled = true;
+      btn.innerText = "Memperbarui...";
+
+      fetch(WEB_APP_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: "updateDaftarNada",
+          retainedList: retainedList
+        })
+      })
+      .then(res => res.json())
+      .then(res => {
+        btn.disabled = false;
+        btn.innerText = "OK & Update Daftar";
+        if (res && res.success) {
+          daftarNadaAktif = res.list || [];
+          renderDropdownNada(daftarNadaAktif);
+          modalUpdateInstance.hide();
+          alert(`Berhasil! ${res.retainedCount} nada dipertahankan dan sisanya telah diperbarui dengan koleksi ding-dong baru.`);
+        } else {
+          alert("Gagal memperbarui daftar nada bel!");
+        }
+      })
+      .catch(() => {
+        btn.disabled = false;
+        btn.innerText = "OK & Update Daftar";
+        alert("Terjadi kesalahan koneksi saat memperbarui daftar nada!");
+      });
+    }
+
+    // --- PREVIEW & PEMUTAR AUDIO ---
     function playSynthDingDong() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         const ctx = new AudioCtx();
-        const notes = [659.25, 523.25]; // E5 -> C5 (Ding-Dong)
+        const notes = [659.25, 523.25];
         notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -163,9 +326,7 @@
       } catch (e) {}
     }
 
-    // PREVIEW BUNYI SAAT OPERATOR MEMILIH NADA BEL
-    function previewNadaBel() {
-      const val = document.getElementById('selectNadaBel').value;
+    function putarUrlAudio(val) {
       if (previewAudioObj) {
         previewAudioObj.pause();
         previewAudioObj.currentTime = 0;
@@ -184,6 +345,12 @@
       }
     }
 
+    function previewNadaBel() {
+      const val = document.getElementById('selectNadaBel').value;
+      putarUrlAudio(val);
+    }
+
+    // --- PANGGIL & RECALL ANTRIAN ---
     function panggilNext() {
       const btn = document.querySelector('.btn-panggil');
       const nadaDipilih = document.getElementById('selectNadaBel').value;
@@ -205,7 +372,7 @@
             alert(res.message);
           }
         })
-        .catch(err => {
+        .catch(() => {
           btn.innerText = "PANGGIL BERIKUTNYA"; btn.disabled = false;
           alert("Gagal memanggil antrian!");
         });
@@ -274,7 +441,7 @@
     function animateLeaves() {
       ctx.clearRect(0, 0, w, h);
       windAngle += 0.01;
-      const gentleBreeze = Math.sin(windAngle) * 0.65 + 0.35; // Hembusan angin pelan ke kanan
+      const gentleBreeze = Math.sin(windAngle) * 0.65 + 0.35;
 
       leaves.forEach(l => {
         l.y += l.vy;
